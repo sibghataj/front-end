@@ -1,135 +1,92 @@
-import React from "react";
-import {
-  FaTruck,
-  FaUndo,
-  FaShieldAlt,
-  FaSearch,
-} from "react-icons/fa";
+/**
+ * CategorySidebar.jsx — Left column on the home page header
+ *
+ * Spec: 240px width · sticky · border-r (see .category-sidebar in index.css)
+ */
+import { FaSearch, FaShoppingCart, FaShieldAlt } from "react-icons/fa";
+import { HiOutlineViewGrid } from "react-icons/hi";
+import { MdOutlineReplay } from "react-icons/md";
+import { BsBarChartFill } from "react-icons/bs";
 
-const topProducts = [
+const topPicks = [
   {
-    id: 1,
-    name: "Mini Speaker",
-    image:
-      "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=400",
+    name: "SONY MINI SPEAKER",
+    img: "https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=200&h=200&fit=crop",
+    overlay: false,
   },
-
   {
-    id: 2,
-    name: "Instant Camera",
-    image:
-      "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400",
+    name: "INSTAX CAMERA",
+    img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&h=200&fit=crop",
+    overlay: true,
   },
 ];
 
-const Categorysidebar = () => {
-  return (
-    <div
-      className="
-      bg-white
-      rounded-[30px]
-      p-5
-      shadow-lg
-      h-full"
-    >
-      {/* Search */}
+const services = [
+  { Icon: HiOutlineViewGrid, title: "International Shipping", sub: "Lorem ipsum dolor sit amet" },
+  { Icon: MdOutlineReplay, title: "40 Days Return", sub: "Lorem ipsum dolor sit amet" },
+  { Icon: FaShieldAlt, title: "Secure Payments", sub: "Lorem ipsum dolor sit amet" },
+];
 
-      <div className="relative">
-        <input
-          type="text"
-          placeholder="Search Here"
-          className="
-          w-full
-          border
-          rounded-full
-          py-2
-          px-4
-          pr-10
-          outline-none"
-        />
+export const CategorySearch = () => (
+  <div className="header-search">
+    <input type="text" placeholder="SEARCH HERE" className="header-search-input" />
+    <button type="button" className="header-search-btn" aria-label="Search">
+      <FaSearch size={14} />
+    </button>
+  </div>
+);
 
-        <FaSearch
-          className="
-          absolute
-          right-4
-          top-3
-          text-gray-500"
-        />
+export const CategoryExtras = () => (
+  <div className="flex flex-col gap-lg">
+    <div className="bg-surface rounded-card p-md shadow-sm border border-border">
+      <div className="flex items-center gap-sm mb-md">
+        <h3 className="text-small font-semibold text-textPrimary uppercase tracking-wide">Top Pick</h3>
+        <BsBarChartFill className="text-primary" size={14} />
       </div>
-
-      {/* Top Picks */}
-
-      <h3
-        className="
-        mt-6
-        mb-4
-        font-semibold
-        text-sm
-        uppercase
-        text-gray-600"
-      >
-        Top Picks
-      </h3>
-
-      <div className="space-y-4">
-        {topProducts.map((product) => (
-          <div
-            key={product.id}
-            className="
-            bg-gray-50
-            rounded-2xl
-            p-3
-            flex
-            items-center
-            gap-3
-            hover:shadow-md
-            transition"
-          >
-            <img
-              src={product.image}
-              alt={product.name}
-              className="
-              h-16
-              w-16
-              rounded-xl
-              object-cover"
-            />
-
-            <h4 className="font-medium text-sm">
-              {product.name}
-            </h4>
-          </div>
-        ))}
-      </div>
-
-      {/* Services */}
-
-      <div className="mt-8 border-t pt-6 space-y-5">
-
-        <div className="flex items-center gap-3">
-          <FaTruck className="text-[#F9A826]" />
-          <span className="text-sm">
-            International Shipping
-          </span>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <FaUndo className="text-[#F9A826]" />
-          <span className="text-sm">
-            40 Days Return
-          </span>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <FaShieldAlt className="text-[#F9A826]" />
-          <span className="text-sm">
-            Secure Payments
-          </span>
-        </div>
-
+      <div className="space-y-md">
+        {topPicks.map((item) =>
+          item.overlay ? (
+            <div key={item.name} className="relative rounded-card overflow-hidden h-24 sm:h-28">
+              <img src={item.img} alt={item.name} className="w-full h-full object-cover" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/50 to-transparent flex items-center px-md">
+                <h4 className="text-small font-semibold text-white uppercase">{item.name}</h4>
+              </div>
+              <button type="button" className="absolute bottom-sm right-sm bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-primary-hover transition-all duration-200">
+                <FaShoppingCart size={11} />
+              </button>
+            </div>
+          ) : (
+            <div key={item.name} className="relative flex items-center gap-md rounded-card bg-background p-sm pr-12 min-h-[88px]">
+              <img src={item.img} alt={item.name} className="w-20 h-20 object-cover rounded-card shrink-0" />
+              <h4 className="text-small font-semibold text-textPrimary uppercase leading-tight">{item.name}</h4>
+              <button type="button" className="absolute bottom-sm right-sm bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center hover:bg-primary-hover transition-all duration-200">
+                <FaShoppingCart size={11} />
+              </button>
+            </div>
+          )
+        )}
       </div>
     </div>
-  );
-};
 
-export default Categorysidebar;
+    <div className="bg-surface rounded-card p-md shadow-sm border border-border space-y-md">
+      {services.map(({ Icon, title, sub }) => (
+        <div key={title} className="service-row">
+          <Icon className="service-row__icon" size={18} />
+          <div>
+            <p className="service-row__title uppercase">{title}</p>
+            <p className="service-row__sub">{sub}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+const CategorySidebar = () => (
+  <aside className="category-sidebar hidden lg:flex flex-col gap-lg">
+    <CategorySearch />
+    <CategoryExtras />
+  </aside>
+);
+
+export default CategorySidebar;
